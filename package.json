@@ -1,7 +1,7 @@
 {
   "name": "flightday-site",
   "version": "1.0.0",
-  "description": "The public site for **Flight Day**. Plain static HTML and CSS, about 30 lines of JavaScript (the theme toggle), no build step needed to serve it. Everything that ships is in `public/`.",
+  "description": "Source fragments and build tools for the Flight Day static website.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"

@@ -1,5 +1,5 @@
 <!-- title: Flight Day · Every day is a flight day -->
-<!-- description: In development. Flight Day is a free, open-source alarm clock, for every screen you own: a launch countdown, a morning briefing and Goodnight, on a wall panel, Google TVs and Apple devices. Then it grows into your whole home dashboard and day planner. -->
+<!-- description: In development. Flight Day is a free, open-source alarm clock, for the screens you already have: a launch countdown, a morning briefing and Goodnight, on a wall panel, Google TVs and Apple devices. Then it grows into your whole home dashboard and day planner. -->
 <!-- path: / -->
 <!-- out: index.html -->
 <main id="main">
@@ -11,10 +11,10 @@
           <p class="tminus" data-tminus="06:30" hidden><span class="dot" aria-hidden="true"></span><small>Sample alarm</small><span>liftoff 6:30 AM</span><b aria-hidden="true">T−00:00:00</b></p>
         </div>
         <p class="eyebrow">I’m building Flight Day · In development</p>
-        <h1>A better alarm clock, on every screen you own.</h1>
+        <h1>A better alarm clock, on the screens you already have.</h1>
         <p class="hero-sub">Free and open source.</p>
         <p class="lede">Your alarm clock and day, in one place. A launch countdown wakes you while the screen brightens, the morning briefing follows at liftoff, and Goodnight dims the screens at night. Built for a wall panel and Google TVs, with Apple apps in development.</p>
-        <p class="muted">Fully free at launch. In development, aiming for 8 Dec: web/Android and iPhone first. Apple TV, Mac and Watch are coming after launch.</p>
+        <p class="muted">Fully free at launch. In development, aiming for 8 Dec: web/Android, iPhone and iPad first, each after it passes its checks. Apple TV, Mac and Watch are coming after launch.</p>
         <div class="btns">
           <a class="btn primary has-sub" href="/demo/">Try the demo house <span class="arrow" aria-hidden="true">→</span><span class="sub">Best on a bigger screen</span></a>
           <a class="btn" href="/docs/getting-started/">How it works</a>
@@ -29,15 +29,15 @@
           <figcaption class="faint">Wall panel · Home, alarm clock only. <span class="tag sample">Sample data · demo house</span></figcaption>
         </figure>
         <figure class="phone">
-          <div class="frame"><img src="/assets/shots/iphone-alarm-360.webp" srcset="/assets/shots/iphone-alarm-360.webp 360w, /assets/shots/iphone-alarm-600.webp 600w" sizes="190px" width="360" height="783" alt="The launch alarm on iPhone: T-minus one minute five seconds above a rocket on the pad, with Snooze 10 min, Scrub and I'm up buttons."></div>
+          <div class="frame"><img src="/assets/shots/iphone-alarm-360.webp" srcset="/assets/shots/iphone-alarm-360.webp 360w, /assets/shots/iphone-alarm-600.webp 600w" sizes="190px" width="360" height="430" alt="The launch alarm on iPhone: T-minus one minute five seconds above a rocket on the pad, with Snooze 10 min, Scrub and I'm up buttons."></div>
           <figcaption class="faint">iPhone · launch alarm. <span class="tag real">Real</span></figcaption>
         </figure>
       </div>
 
       <div class="telemetry" role="list" aria-label="Where things stand">
         <div role="listitem"><b>Wall panel · Google TV</b><span>In daily use on one household’s screens</span></div>
-        <div role="listitem"><b>iPhone · iPad · Apple Watch</b><span>Private TestFlight testing</span></div>
-        <div role="listitem"><b>Home Assistant</b><span>Runs the schedule and the house today, and keeps every screen in step</span></div>
+        <div role="listitem"><b>iPhone · iPad</b><span>One universal app. Each platform opens after it passes its checks. Apple TV, Mac and Watch after launch</span></div>
+        <div role="listitem"><b>Home Assistant</b><span>Optional house controls and screen sync · integration coming soon</span></div>
         <div role="listitem"><b>Open source</b><span>The code is open source: <a href="https://github.com/CollinCraig/flightday">github.com/CollinCraig/flightday</a></span></div>
       </div>
     </div>
@@ -48,14 +48,14 @@
       <div class="head rv">
         <p class="eyebrow">The alarm clock</p>
         <h2 id="what-h">Wake up, wind down, and the day in between</h2>
-        <p class="lede">Every screen counts down to your wake time, then hands you the day. At night, one tap puts everything to bed. Five areas, the same on every device: <b>Home · Space · House · Night · Status</b>.</p>
+        <p class="lede">The planned apps count down to your wake time, then show your day. At night, Goodnight dims connected screens. Five areas on supported platforms: <b>Home · Space · House · Night · Status</b>.</p>
       </div>
       <div class="stack">
       <div class="g g-6 rv-kids">
         <article class="card feature lift">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18"/><path d="M8 17a4 4 0 0 1 8 0"/><path d="M5 15c0-5 4-9 11-10"/><circle cx="19" cy="5" r="1.2" fill="currentColor"/></svg></div>
           <h3>Launch alarm</h3>
-          <p>A ten-minute countdown while the screen brightens, liftoff at your wake time, then the briefing. Smart lights, if you have them, rise too, in their warmest colour.</p>
+          <p>A ten-minute countdown while the screen brightens, liftoff at your wake time, then the briefing. With the Home Assistant integration (coming soon), smart lights can rise too, in their warmest colour.</p>
           <p class="tm"><span data-tick="252">T-04:12</span> · liftoff 6:50 AM</p>
         </article>
         <article class="card feature lift">
@@ -85,7 +85,7 @@
         <article class="card feature lift">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
           <h3>Clock, calendar and weather</h3>
-          <p>The time, the next event, Today or Tomorrow, and a free forecast from Open-Meteo, on every screen.</p>
+          <p>The time, the next event, Today or Tomorrow, and a free forecast from Open-Meteo, on supported screens.</p>
           <p class="tm">54° · cloudy · next: Team standup 9:00 AM</p>
         </article>
       </div>
@@ -136,7 +136,7 @@
         <article class="card feature lift">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M3.5 15.5C1 13 6 7.5 12 5.5s10.5-.5 8.5 3"/></svg></div>
           <h3><a href="/docs/space/">The Space feed</a></h3>
-          <p>Every launch on a live globe, ISS passes and Flight Director, from public data. On by default, with no setup.</p>
+          <p>Upcoming launches on a live globe, ISS passes and Flight Director, from public data. On by default, with no setup.</p>
           <div class="chips"><span class="st st-dev">In development</span></div>
         </article>
         <article class="card feature lift">
@@ -147,7 +147,7 @@
         </article>
       </div>
       <div class="btns more"><a class="btn" href="/docs/whole-day/">Everything you can add <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="/features/">All features</a></div>
-      <p class="faint more-note">Today Flight Day runs with Home Assistant, which keeps the schedule and the house in one place and every screen in step.</p>
+      <p class="faint more-note">The private home build uses Home Assistant for the house and shared schedule. Home Assistant is optional for the planned standalone app. Home Assistant integration: coming soon.</p>
     </div>
   </section>
 
@@ -167,7 +167,7 @@
         {{clip ambient}}
         {{clip iphone}}
       </div>
-      <p class="faint more-note">Background imagery: NASA</p>
+      <p class="faint more-note">Earth maps: NASA Earth Observatory.</p>
     </div>
   </section>
 
@@ -175,18 +175,18 @@
     <div class="wrap">
       <div class="head rv">
         <p class="eyebrow">Devices</p>
-        <h2 id="devices-h">Same features, each device’s own way</h2>
+        <h2 id="devices-h">Each device in its own way</h2>
         <p class="lede">The goal is feature parity, not identical pixels. The wall and the TVs share one web app; the Apple apps are native, with SF type, widgets and Siri Remote focus.</p>
       </div>
       <div class="g g-8 rv-kids">
         <article class="card device lift"><h3>Wall panel <span class="pill go">In use</span></h3><p>An Android wall panel, touch first. Flight Day is its home screen and controls its backlight at night.</p></article>
         <article class="card device lift"><h3>Google TV <span class="pill go">In use</span></h3><p>Remote and D-pad navigation. A TV can be a night screen and play the alarm.</p></article>
-        <article class="card device lift"><h3>iPhone <span class="pill horizon">Private testing</span></h3><p>Alarm notifications with Snooze, I’m up and Scrub, Lock Screen widgets and Live Activities.</p></article>
-        <article class="card device lift"><h3>iPad <span class="pill horizon">Private testing</span></h3><p>The full dashboard in portrait or landscape, and a wall-mounted night mode.</p></article>
+        <article class="card device lift"><h3>iPhone <span class="pill horizon">Aiming for 8 Dec</span></h3><p>Alarm notifications with Snooze, I’m up and Scrub, Lock Screen widgets and Live Activities.</p></article>
+        <article class="card device lift"><h3>iPad <span class="pill horizon">Aiming for 8 Dec</span></h3><p>The full dashboard in portrait or landscape, and a wall-mounted night mode.</p></article>
         <article class="card device lift"><h3>Mac <span class="pill horizon">Coming after launch</span></h3><p>A sidebar dashboard and a menu-bar countdown to the next liftoff.</p></article>
         <article class="card device lift"><h3>Apple TV <span class="pill horizon">Coming after launch</span></h3><p>Glanceable Home and Space, the alarm with Siri Remote controls, Top Shelf.</p></article>
         <article class="card device lift"><h3>Apple Watch <span class="pill horizon">Coming after launch</span></h3><p>The alarm on your wrist, complications and an offline “as of” mode. Double tap to snooze is in development.</p></article>
-        <article class="card device lift"><h3>Home Assistant <span class="pill go">Required</span></h3><p>The house brain: lights, thermostat, media, weather and the alarm schedule all live there.</p></article>
+        <article class="card device lift"><h3>Home Assistant <span class="pill">Optional · coming soon</span></h3><p>Planned for house controls and multi-screen sync. Solo flight is being built for one device without Home Assistant.</p></article>
       </div>
     </div>
   </section>
@@ -209,12 +209,12 @@
         <figure class="shot"><a href="/assets/shots/appletv-alarm-full.png"><img loading="lazy" src="/assets/shots/appletv-alarm-720.webp" srcset="/assets/shots/appletv-alarm-720.webp 720w, /assets/shots/appletv-alarm-1440.webp 1440w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 380px" width="720" height="405" alt="Apple TV launch sequence: T-minus one minute two seconds over a starry sky and a rocket on the pad, with Snooze 10 min, Scrub and I'm up."></a><figcaption><span>Apple TV · launch alarm</span><span class="tag real">Real</span></figcaption></figure>
       </div>
       <div class="g g-3 rv-kids">
-        <figure class="shot portrait"><a href="/assets/shots/iphone-home-full.png"><img loading="lazy" src="/assets/shots/iphone-home-360.webp" srcset="/assets/shots/iphone-home-360.webp 360w, /assets/shots/iphone-home-600.webp 600w" sizes="260px" width="360" height="783" alt="iPhone Home: a live Electron launch at T-plus 18 minutes with Watch live and Track this, Today asking to connect a calendar, and Sleep and Wake."></a><figcaption><span>iPhone · Home</span><span class="tag real">Real</span></figcaption></figure>
-        <figure class="shot portrait"><a href="/assets/shots/iphone-alarm-full.png"><img loading="lazy" src="/assets/shots/iphone-alarm-360.webp" srcset="/assets/shots/iphone-alarm-360.webp 360w, /assets/shots/iphone-alarm-600.webp 600w" sizes="260px" width="360" height="783" alt="The launch alarm on iPhone: T-minus one minute five seconds above a rocket on the pad, with Snooze 10 min, Scrub and I'm up buttons."></a><figcaption><span>iPhone · launch alarm</span><span class="tag real">Real</span></figcaption></figure>
+        <figure class="shot portrait"><a href="/assets/shots/iphone-launch-crop-168-full.png"><img loading="lazy" src="/assets/shots/iphone-launch-crop-168-360.webp" srcset="/assets/shots/iphone-launch-crop-168-360.webp 360w, /assets/shots/iphone-launch-crop-168-600.webp 600w" sizes="260px" width="360" height="430" alt="iPhone Home: a live Electron launch at T-plus 18 minutes with Watch live and Track this, cropped above the calendar and alarm schedule."></a><figcaption><span>iPhone · Launch · cropped</span><span class="tag real">Real</span></figcaption></figure>
+        <figure class="shot portrait"><a href="/assets/shots/iphone-alarm-full.png"><img loading="lazy" src="/assets/shots/iphone-alarm-360.webp" srcset="/assets/shots/iphone-alarm-360.webp 360w, /assets/shots/iphone-alarm-600.webp 600w" sizes="260px" width="360" height="430" alt="The launch alarm on iPhone: T-minus one minute five seconds above a rocket on the pad, with Snooze 10 min, Scrub and I'm up buttons."></a><figcaption><span>iPhone · launch alarm</span><span class="tag real">Real</span></figcaption></figure>
         <figure class="shot portrait"><a href="/assets/shots/watch-alarm-416.webp"><img loading="lazy" src="/assets/shots/watch-alarm-416.webp" sizes="260px" width="416" height="496" alt="Apple Watch launch sequence: T-minus one minute eleven seconds with Snooze and two icon buttons for Scrub and I'm up."></a><figcaption><span>Apple Watch · launch alarm</span><span class="tag real">Real</span></figcaption></figure>
       </div>
       </div>
-      <p class="faint">Background imagery: NASA</p>
+      <p class="faint">Earth maps: NASA Earth Observatory.</p>
     </div>
   </section>
 
@@ -223,7 +223,7 @@
       <div class="head rv">
         <p class="eyebrow">Official launch planned for 8 Dec</p>
         <h2 id="fe-h">Coming: Flight Day in your own home</h2>
-        <p class="lede">The code is open source: <a href="https://github.com/CollinCraig/flightday">github.com/CollinCraig/flightday</a>. Built for Home Assistant. Pair a TV or wall panel from your phone without a keyboard, tell it when you wake up, and add what you have. These frames show the setup being built; each is a Concept until the real screen exists.</p>
+        <p class="lede">The code is open source: <a href="https://github.com/CollinCraig/flightday">github.com/CollinCraig/flightday</a>. Home Assistant integration is coming soon. Pair a TV or wall panel from your phone without a keyboard, tell it when you wake up, and add what you have. These frames show the setup being built; each is a Concept until the real screen exists.</p>
       </div>
       {{concepts}}
       <div class="btns more"><a class="btn" href="/install/">Install guide <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="/integrations/">Integrations</a></div>

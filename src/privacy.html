@@ -1,5 +1,5 @@
 <!-- title: Privacy · Flight Day -->
-<!-- description: In development. Flight Day collects no data: no accounts, no tracking, no Flight Day cloud. What each app and the hub talk to, the Apple Health statement, and honest caveats. -->
+<!-- description: In development. The browser demo needs no account. Media downloads use Cloudflare. What each app and the hub talk to, the Apple Health statement, and honest caveats. -->
 <!-- path: /privacy/ -->
 <!-- out: privacy/index.html -->
 <main id="main">
@@ -8,8 +8,8 @@
       <div class="hero-copy">
         <p class="eyebrow">Privacy</p>
         <h1>Your house stays yours</h1>
-        <p class="lede">Flight Day collects no data. No accounts, no analytics or telemetry, no tracking and no Flight Day cloud. Nothing is sent to us, so there’s nothing to sell. This page lists what each part does talk to, and why.</p>
-        <p class="asof">Effective 14 November 2026 · Questions: <!--email_off--><a href="mailto:hello@flightday.app">hello@flightday.app</a><!--/email_off--></p>
+        <p class="lede">The browser demo needs no account. Your calendars, health records and house data are not sent to us. The apps download video and media files from media.flightday.app, hosted on Cloudflare R2. Those requests expose your internet address and standard request information to Cloudflare. This page explains the connections.</p>
+        <p class="asof">Effective 27 November 2026 · Questions: <!--email_off--><a href="mailto:hello@flightday.app">hello@flightday.app</a><!--/email_off--></p>
       </div>
     </div>
   </div>
@@ -18,8 +18,8 @@
     <div class="wrap">
       <div class="head rv"><h2 id="short-h">The short version</h2></div>
       <ul class="list privacy-list rv">
-        <li><span><b>No data collected.</b> No accounts, no analytics or telemetry, no crash reporting, advertising or tracking code in any Flight Day app, and no Flight Day cloud. The Apple apps declare no tracking and no collected data.</span></li>
-        <li><span><b>Your data stays in your house:</b> in your Home Assistant, on the optional Flight Day Hub on your own computer, and on each screen.</span></li>
+        <li><span><b>Accounts and connections.</b> The browser demo needs no account. The apps connect to your own Home Assistant and hub, media.flightday.app and the public services listed below. The Apple apps’ privacy manifests declare no tracking and no collected data.</span></li>
+        <li><span><b>Your settings stay on your devices:</b> each screen, your Home Assistant and the optional Flight Day Hub. Some features send data to other services, for example weather services, Apple’s iCloud Keychain sync or an AI provider you choose. Each one is listed on this page.</span></li>
         <li><span><b>Public services get only what they need:</b> launch schedules, the ISS position and NASA pictures need nothing personal. Weather services get your home’s location.</span></li>
         <li><span><b>Apple Health is opt-in, read-only and stays home.</b> See <a href="#health">Apple Health</a>.</span></li>
         <li><span><b>This website</b> has no cookies, no analytics and loads nothing from anyone else.</span></li>
@@ -49,7 +49,7 @@
       <div class="head rv">
         <h2 id="talks-h">What each part talks to</h2>
         <p class="muted">Besides your own Home Assistant and hub, these are the public services Flight Day contacts. Any service you contact can see your home’s internet address.</p>
-        <p>Wallpaper video packs download from media.flightday.app; requests carry no account or device id.</p>
+        <p>Video and media files download from media.flightday.app (Cloudflare R2), without an account or an app device id. The downloads do not include your calendar, health records or house data. Like other web requests, they expose your IP address, the requested URL and request headers. Cloudflare processes standard request and network logs under its <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>. We do not promise that these requests are anonymous or that Cloudflare keeps no logs; we have not verified a fixed retention period.</p>
       </div>
       <h3 class="shots-sub">Wall panel and TV app</h3>
       <div class="tablewrap rv">
@@ -57,7 +57,8 @@
           <thead><tr><th scope="col">Service</th><th scope="col">What’s sent</th><th scope="col">When</th></tr></thead>
           <tbody>
             <tr><td>Open-Meteo (api.open-meteo.com)</td><td>Your home’s latitude and longitude, and units</td><td>The forecast, every 15 minutes</td></tr>
-            <tr><td>US National Weather Service</td><td>Your home’s location, rounded to about 100 m</td><td>Weather alerts</td></tr>
+            <tr><td>Open-Meteo geocoding (geocoding-api.open-meteo.com)</td><td>The city name you type</td><td>Only when you search for a weather city</td></tr>
+            <tr><td>US National Weather Service</td><td>Your home’s location, rounded to about 110 m</td><td>Weather alerts</td></tr>
             <tr><td>Launch Library 2, Spaceflight News, Where the ISS at?</td><td>Nothing personal</td><td>Only when no hub answers</td></tr>
             <tr><td>NASA (api.nasa.gov, images-assets.nasa.gov) and launch image hosts</td><td>Nothing personal</td><td>Background pictures</td></tr>
             <tr><td>YouTube</td><td>Nothing personal; YouTube may set cookies in the player</td><td>Only Live ambient (off by default) or when you choose Watch</td></tr>
@@ -72,14 +73,33 @@
         <table class="rules">
           <thead><tr><th scope="col">Service</th><th scope="col">What’s sent</th><th scope="col">When</th></tr></thead>
           <tbody>
-            <tr><td>Launch Library 2, Spaceflight News, Where the ISS at?, NASA</td><td>Nothing personal</td><td>When the hub doesn’t answer</td></tr>
-            <tr><td>Open-Meteo and the US National Weather Service</td><td>Your home’s location, rounded</td><td>The forecast, rain soon and alerts</td></tr>
+            <tr><td>Launch Library 2, Spaceflight News, Where the ISS at?</td><td>Nothing personal</td><td>When the hub doesn’t answer</td></tr>
+            <tr><td>NASA (images-assets.nasa.gov)</td><td>Nothing personal</td><td>Background pictures, with or without a hub</td></tr>
+            <tr><td>Open-Meteo and the US National Weather Service</td><td>Your home’s location, rounded to about 110 m</td><td>The forecast and alerts, checked about every 10–15 minutes</td></tr>
+            <tr><td>Open-Meteo, rain soon (only with Home Assistant)</td><td>Your Home Assistant home location, rounded to about 11 m</td><td>The rain-soon forecast, at most every 5 minutes</td></tr>
+            <tr><td>Apple (geocoding)</td><td>The city name you type</td><td>Only when you choose a weather city without Home Assistant</td></tr>
             <tr><td>apple.com</td><td>Nothing</td><td>A reachability check on the Status screen</td></tr>
-            <tr><td>YouTube, AccuWeather</td><td>The video, or your home’s location in the link</td><td>Only when you tap</td></tr>
+            <tr><td>YouTube</td><td>Flight Day sends no account or house data. YouTube and its video delivery servers receive your internet address and standard request information, including which video is requested. The embedded player identifies flightday.app and can store cookies that stay in the app between sessions</td><td>On iPhone and iPad, when a launch’s webcast is a supported https YouTube link and you open the live launch (the player starts by itself, muted) or tap Open stream now; and in Live ambient (off by default) when the hub’s stream is a supported https YouTube link</td></tr>
+            <tr><td>Other webcast providers</td><td>On iPhone and iPad: when the app plays an https HLS stream, in a launch or in Live ambient with a hub, the servers that deliver its playlists and video receive your internet address and standard request information, including the files requested. Any other https webcast page opens in your browser only if you tap Open webcast; that site receives your request and may set browser cookies. In Live ambient, any stream that is not https HLS or a supported https YouTube link (YouTube’s own host and a correctly formatted video id) is not loaded</td><td>On iPhone and iPad: when you open a live launch whose webcast is an https HLS stream, or tap Open stream now on one; when you tap Open webcast; and in Live ambient with a hub (off by default) when the hub’s stream is an https HLS stream</td></tr>
+            <tr><td>AccuWeather</td><td>Your home’s exact location, in the link</td><td>Only when you tap Open in AccuWeather</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="faint">When you sign in to Home Assistant from an Apple app, your Home Assistant may check flightday.app to confirm the sign-in address. The app itself doesn’t contact flightday.app.</p>
+      <p class="faint">When you sign in to Home Assistant from an Apple app, your Home Assistant may check flightday.app to confirm the sign-in address. Media downloads use media.flightday.app as described above.</p>
+      <h3 class="shots-sub">Web app in a browser</h3>
+      <div class="tablewrap rv">
+        <table class="rules">
+          <thead><tr><th scope="col">Service</th><th scope="col">What’s sent</th><th scope="col">When</th></tr></thead>
+          <tbody>
+            <tr><td>Open-Meteo geocoding (geocoding-api.open-meteo.com)</td><td>The city name you type</td><td>Only when you search for a weather city</td></tr>
+            <tr><td>Open-Meteo (api.open-meteo.com)</td><td>The chosen forecast location and units, and launch-pad coordinates for pad forecasts</td><td>The forecast and pad weather</td></tr>
+            <tr><td>US National Weather Service, through the web app’s own site (/feeds/weather-alerts)</td><td>Your forecast location, rounded to about 1 km. The request reaches the National Weather Service from Cloudflare, not from your browser. Cloudflare, which hosts the site, sees this rounded location with your request</td><td>Weather alerts, about every 15 minutes while the app is open, after each forecast</td></tr>
+            <tr><td>Launch Library 2 (ll.thespacedevs.com, lldev.thespacedevs.com), Spaceflight News (api.spaceflightnewsapi.net), Where the ISS at? (api.wheretheiss.at)</td><td>Ordinary connection data, such as your IP address</td><td>Launches, news and the ISS position</td></tr>
+            <tr><td>NASA (api.nasa.gov; pictures from images-assets.nasa.gov, apod.nasa.gov, science.nasa.gov and assets.science.nasa.gov)</td><td>Ordinary connection data. Requests to api.nasa.gov also include an API key: NASA’s public demo key, or your own if you set one</td><td>Pictures</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="faint">The web app keeps your wake times, settings and cached public data in your browser’s storage. Its security policy lets it connect only to its own site and the services above. It is hosted on Cloudflare, which keeps standard request logs, and like this website it lets your browser send network-error reports to Cloudflare. The browser demo at /demo/ uses sample data and connects only to its own site.</p>
       <h3 class="shots-sub">Flight Day Hub</h3>
       <div class="tablewrap rv">
         <table class="rules">
@@ -116,14 +136,15 @@
     <div class="wrap">
       <div class="head rv">
         <h2 id="perm-h">Permissions</h2>
-        <p class="muted">The Apple apps ask for each permission only when a feature first needs it: Calendar, Notifications (for the alarm), Local Network (to find Home Assistant) and HealthKit (sleep, read-only).</p>
+        <p class="muted">The Apple apps ask for each permission only when a feature first needs it: Calendar, Alarms (iOS 26 or later), Notifications (for the alarm), Local Network (to find Home Assistant) and HealthKit (sleep, read-only).</p>
       </div>
       <ul class="list privacy-list rv">
         <li><span><b>Calendar:</b> the apps read your device calendar (the next 7 days) for Today and the briefing. They write to it only when you add an event yourself. Everything stays on your device and in your own calendar account; nothing is sent to us.</span></li>
         <li><span><b>Health (HealthKit):</b> read access to sleep only. No permission to write to Health is requested. See <a href="#health">Apple Health</a>.</span></li>
         <li><span><b>Camera:</b> none. “Live view” means watching your own home cameras through Home Assistant.</span></li>
-        <li><span><b>Notifications:</b> local only, for the alarm. No push service.</span></li>
-        <li><span><b>Location:</b> none. Your home’s location comes from Home Assistant or what you type in.</span></li>
+        <li><span><b>Alarms (iOS 26 or later):</b> lets Flight Day schedule your wake alarm with the system on this device, when Flight Day runs without Home Assistant. If you don’t allow it, or on iOS 18 to 25, the alarm uses a local notification.</span></li>
+        <li><span><b>Notifications:</b> standalone alarm notifications are scheduled on your device.</span></li>
+        <li><span><b>Location:</b> none. Your home’s location comes from Home Assistant or the city you type in; a typed city is looked up by the geocoding service listed above.</span></li>
         <li><span><b>Local network:</b> to find your Home Assistant.</span></li>
         <li><span><b>Android accessibility service:</b> it sees only which app is in front, so the TV can return to Flight Day. It can’t read what’s on screen.</span></li>
       </ul>
@@ -148,9 +169,9 @@
     <div class="wrap">
       <div class="head rv"><h2 id="caveats-h">Worth knowing</h2></div>
       <ul class="list privacy-list rv">
-        <li><span><b>Weather needs your location.</b> Open-Meteo, the National Weather Service and, if you set it up, Apple WeatherKit get your home’s coordinates. The wall and TV app sends them unrounded today; rounding them is planned.</span></li>
+        <li><span><b>Weather needs your location.</b> Open-Meteo, the National Weather Service and, if you set it up, Apple WeatherKit get your home’s coordinates. The Apple apps round them to about 110 m, or about 11 m for the rain-soon forecast with Home Assistant; the Open in AccuWeather link uses the exact location. The wall and TV app sends them unrounded to Open-Meteo for the forecast, and rounded to about 110 m to the National Weather Service for alerts; rounding the forecast location is planned. The web app sends Open-Meteo your forecast location as set, and asks the National Weather Service, through its own site, for a point rounded to about 1 km.</span></li>
         <li><span><b>The Rain sleep sound</b> streams from a public internet radio station. A built-in sound is planned.</span></li>
-        <li><span><b>YouTube</b> may set cookies when Live ambient or Watch plays a stream.</span></li>
+        <li><span><b>YouTube</b> can set cookies and keep them between sessions whenever its player opens: on the wall and TV app with Live ambient or Watch, and in the Apple apps when you open a launch that is live or use Live ambient with a hub.</span></li>
         <li><span><b>On your home network,</b> the hub’s space data and screen settings can be read without a key. Only sleep summaries need one.</span></li>
         <li><span><b>AccuWeather and Apple Weather through Home Assistant</b> are fetched by Home Assistant, not by Flight Day. Flight Day only reads what your Home Assistant already has.</span></li>
       </ul>
@@ -160,7 +181,7 @@
   <section id="website" aria-labelledby="web-h">
     <div class="wrap">
       <div class="head rv"><h2 id="web-h">This website</h2></div>
-      <p class="rv">flightday.app loads only its own files: no third-party scripts, fonts, analytics or cookies, enforced by its content security policy. The only thing it stores is your light or dark theme choice, in your own browser. The site is hosted on Cloudflare Pages, which keeps standard request logs.</p>
+      <p class="rv">flightday.app loads only its own files: no third-party scripts, fonts, analytics or cookies, enforced by its content security policy. Its pages store only your light or dark theme choice, in your own browser. The browser demo also saves its own settings, such as the background you pick, in your browser. The site is hosted on Cloudflare Pages, which keeps standard request logs, and your browser may send network-error reports to Cloudflare.</p>
       <p class="rv">Questions about privacy, or anything on this page: <!--email_off--><a href="mailto:hello@flightday.app">hello@flightday.app</a><!--/email_off-->.</p>
     </div>
   </section>

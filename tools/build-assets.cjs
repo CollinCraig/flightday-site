@@ -1,16 +1,21 @@
 /* Builds the site's raster assets from the brand SVGs and the chosen screenshots.
  * Needs playwright-core (any recent version) and a Chromium build, plus cwebp on PATH.
  *   NODE_PATH=<dir with playwright-core>/node_modules node tools/build-assets.cjs <app repo dir> <apple dir> <sample-capture dir>
+ *   ... node tools/build-assets.cjs --og-only     (only public/og-v<N>.png; no captures, icons or cwebp needed)
+ * FD_CHROMIUM points at the Chromium build when it isn't the Mac default below.
  * Writes into public/. Privacy edits (crop/mask) are listed in SHOTS and in public/press/index.html. */
 const { chromium } = require('playwright-core');
-const fs = require('node:fs'), path = require('node:path'), { execFileSync } = require('node:child_process');
-const [wall, apple, sample] = process.argv.slice(2).map((p) => path.resolve(p));
+const fs = require('node:fs'), path = require('node:path'), { execFileSync } = require('node:child_process'), { pathToFileURL } = require('node:url');
+const OG_ONLY = process.argv[2] === '--og-only';
+const [wall, apple, sample] = OG_ONLY ? [] : process.argv.slice(2).map((p) => path.resolve(p));
+// The Open Graph image's published name. Bump it when the card changes: link previews cache images by URL.
+const OG = 'og-v2.png';
 const site = path.resolve(__dirname, '..'), pub = path.join(site, 'public'), tmp = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'fd-assets-'));
 const brand = path.join(pub, 'assets/brand');
 const CHROME = process.env.FD_CHROMIUM || process.env.HOME + '/Library/Caches/ms-playwright/chromium_headless_shell-1200/chrome-headless-shell-mac-arm64/chrome-headless-shell';
 
 // name, source, widths, edits. crop = [x, y, w, h] in source pixels; mask = list of [x, y, w, h] to pixelate away.
-const SHOTS = [
+const SHOTS = OG_ONLY ? [] : [
   ['panel-home', path.join(sample, 'home-panel.png'), [1440, 720]],
   ['panel-house', path.join(sample, 'house-panel.png'), [1440, 720]],
   ['panel-night', path.join(sample, 'night-panel.png'), [1440, 720]],
@@ -22,7 +27,7 @@ const SHOTS = [
   // Real capture: the iPadOS status bar (which still carried the old app name) is cropped off.
   ['ipad-space', path.join(apple, 'ipad-landscape-space.png'), [1440, 720], { crop: [0, 64, 2752, 2000] }],
   ['mac-home', path.join(apple, 'mac-home.png'), [1440, 720]],
-  ['iphone-home', path.join(apple, 'iphone-home.png'), [600, 360]],
+  ['iphone-launch-crop-168', path.join(apple, 'iphone-home.png'), [600, 360], { crop: [0, 0, 1206, 1440] }],
   ['iphone-alarm', path.join(apple, 'alarm-iphone-countdown.png'), [600, 360]],
   ['appletv-alarm', path.join(apple, 'alarm-tv-countdown.png'), [1440, 720]],
   ['watch-alarm', path.join(apple, 'alarm-watch-countdown.png'), [416]],
@@ -37,9 +42,10 @@ function stripExif(buf) {
 function webp(png, out, w) { execFileSync('cwebp', ['-quiet', '-q', '80', '-m', '6', '-resize', String(w), '0', png, '-o', out]); }
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: CHROME });
+  const browser = await chromium.launch({ executablePath: CHROME, args: ['--mute-audio'] });
   const page = await browser.newPage();
   const sizes = {};
+  if (!OG_ONLY) {
 
   // ---- screenshots: crop / mask on a canvas, then WebP at each width
   fs.writeFileSync(path.join(tmp, 'blank.html'), '<!doctype html><body></body>');
@@ -91,10 +97,11 @@ function webp(png, out, w) { execFileSync('cwebp', ['-quiet', '-q', '80', '-m', 
   await renderSvg(path.join(brand, 'flightday-mark-on-light.svg'), path.join(brand, 'flightday-mark-on-light-512.png'), 512, 512);
   await renderSvg(path.join(brand, 'flightday-lockup.svg'), path.join(brand, 'flightday-lockup-1600.png'), 1600, 400);
   await renderSvg(path.join(brand, 'flightday-lockup-on-light.svg'), path.join(brand, 'flightday-lockup-on-light-1600.png'), 1600, 400);
+  }
 
   // ---- Open Graph image, 1200 × 630, built from the brand only
   const lockup = fs.readFileSync(path.join(brand, 'flightday-lockup.svg'), 'utf8');
-  const font = 'file://' + path.join(pub, 'assets/fonts/Inter-Variable.woff2'), mono = 'file://' + path.join(pub, 'assets/fonts/JetBrainsMono-Medium.woff2');
+  const font = pathToFileURL(path.join(pub, 'assets/fonts/Inter-Variable.woff2')).href, mono = pathToFileURL(path.join(pub, 'assets/fonts/JetBrainsMono-Medium.woff2')).href;
   fs.writeFileSync(path.join(tmp, 'og.html'), `<!doctype html><style>
 @font-face{font-family:Inter;src:url(${font}) format("woff2");font-weight:100 900}
 @font-face{font-family:JBM;src:url(${mono}) format("woff2")}
@@ -109,10 +116,10 @@ p{position:absolute;left:92px;top:396px;margin:0;color:#C9CFE0;font-size:28px}
 .url{position:absolute;left:92px;bottom:40px;font:500 24px JBM;color:#FFC56B;letter-spacing:.02em}
 </style><div class="sky"></div><span class="star" style="left:910px;top:90px"></span><span class="star" style="left:1040px;top:170px"></span><span class="star" style="left:820px;top:210px;opacity:.35"></span>
 <div class="dawn"></div><div class="ground"></div><div class="lock">${lockup}</div>
-<h1>Every day is a flight day.</h1><p>Launch control for your home and your day.</p><div class="url">flightday.app</div>`);
+<h1>Every day is a flight day.</h1><p>An open-source alarm clock with a launch countdown.</p><div class="url">flightday.app</div>`);
   await page.setViewportSize({ width: 1200, height: 630 });
-  await page.goto('file://' + path.join(tmp, 'og.html')); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(200);
-  await page.screenshot({ path: path.join(pub, 'og.png') });
+  await page.goto(pathToFileURL(path.join(tmp, 'og.html')).href); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(200);
+  await page.screenshot({ path: path.join(pub, OG) });
   await browser.close();
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log('assets built', Object.keys(sizes).length, 'screenshots');

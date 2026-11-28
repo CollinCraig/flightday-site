@@ -25,6 +25,9 @@
  *     without next(); a 404 from Pages keeps its status, body and headers and gains no-transform; live files and
  *     other statuses pass through untouched (same object).
  * 16. Starfield/Tonight's sky previews carry the exact HYG CC BY-SA 4.0 credit; never Yale BSC or public-domain star data.
+ * 17. Draft markers: no published text file contains an editorial marker ⟦…⟧ from x-drafts/: .html .md .txt .xml .json
+ *     .webmanifest .css .js .svg, _headers and _redirects, the demo bundle included. A draft page copied into src/ ships only
+ *     after every marker is resolved.
  * 12. Theme lexicon (THEME-LEXICON §2, §5.3): no rejected theme word in site copy, Morrowdock's words (academy, lesson,
  *     training) only in the approved Continue training line, "Mission control" at most once and only in home-page prose,
  *     "House check" is "Systems check" (past changelog entries stay as written), and the Quindar tone and "On this day"
@@ -45,6 +48,7 @@ import { demoBundleProblems, demoHeaderProblems } from './demo-bundle.mjs';
 import { developmentCopyProblems } from './development-copy.mjs';
 import { betaScopeProblems } from './beta-scope.mjs';
 import { starfieldCreditProblems } from './starfield-credit.mjs';
+import { draftMarkerProblems, isMarkerChecked } from './draft-markers.mjs';
 
 const pub = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../public');
 const problems = [];
@@ -341,10 +345,13 @@ if (demoFiles.length || demoBlock) {
   if (rules.length !== retired.length) problems.push(`_redirects: ${rules.length} retired-asset rules for ${retired.length} listed paths (run tools/retire-assets.mjs)`);
   if (red.split('\n').filter((l) => l && !l.startsWith('#')).length > 2000) problems.push("_redirects: over Cloudflare Pages' 2,000 static rules");
 }
+// 17. draft markers never reach public/
+for (const f of files.filter(isMarkerChecked)) for (const p of draftMarkerProblems(fs.readFileSync(f, 'utf8'))) problems.push(`${path.relative(pub, f)}: ${p}`);
 // 10. x-drafts never reach public/
 const draftsDir = path.join(path.resolve(pub, '..'), 'x-drafts');
 if (fs.existsSync(draftsDir)) {
-  const draftTexts = new Set(walk(draftsDir).filter((f) => /\.(md|json|html|txt|py)$/.test(f)).map((f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')));
+  // Third-party licence texts (e.g. a font's OFL beside a mock) are legitimately identical to published copies: skip them.
+  const draftTexts = new Set(walk(draftsDir).filter((f) => /\.(md|json|html|txt|py)$/.test(f) && !/(LICENSE|OFL|NOTICE)[\w.-]*\.txt$/i.test(f)).map((f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')));
   for (const f of files) {
     const rel = path.relative(pub, f);
     if (/(^|[\/])(x-drafts|launch-day|batch-\d+\w*)([\/]|$)/.test(rel)) problems.push(`${rel}: a drafts folder is in public/`);
@@ -366,7 +373,7 @@ else {
   if (released && hash !== released.hash && cmp(top[1], released.version) <= 0) problems.push(`changelog gate: public/ changed since release ${released.version} (${released.date}), but CHANGELOG.md has no newer entry. Add one, dated, then rebuild.`);
   if (released && top[2] < released.date) problems.push(`CHANGELOG.md: newest entry is dated before the last release (${released.date})`);
 }
-for (const need of ['_headers', 'robots.txt', 'sitemap.xml', 'og.png', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'site.webmanifest', '404.html']) if (!fs.existsSync(path.join(pub, need))) problems.push(`missing ${need}`);
+for (const need of ['_headers', 'robots.txt', 'sitemap.xml', 'og-v2.png', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'site.webmanifest', '404.html']) if (!fs.existsSync(path.join(pub, need))) problems.push(`missing ${need}`);
 
 const size = files.reduce((n, f) => n + fs.statSync(f).size, 0), big = files.filter((f) => fs.statSync(f).size > 25 * 1024 * 1024);
 for (const f of big) problems.push(`${path.relative(pub, f)} is over Cloudflare Pages' 25 MiB file limit`);

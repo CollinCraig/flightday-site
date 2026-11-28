@@ -4,6 +4,52 @@ Every release of the Flight Day website, newest first. It is the source of /chan
 and `tools/check-site.mjs` fails a deploy whose `public/` changed since the last release without a newer dated entry here.
 Format: Keep a Changelog (Added / Changed / Fixed under `## [version] - YYYY-MM-DD`). Batch changes into releases.
 
+## [1.6.9.3] - 2026-11-27
+### Fixed
+- Privacy, iPhone and iPad: the disclosure no longer lists NASA's picture of the day or launch photos; curated NASA background photos are still downloaded from images-assets.nasa.gov, with or without a hub.
+- Privacy, iPhone and iPad: Live ambient starts only https HLS streams or supported YouTube links from the hub, and the webcast rows say when YouTube and other webcast hosts are contacted and what they receive.
+- The footer and image captions now name the sources: NASA and its partners for background photos, NASA Earth Observatory for the Earth maps, and the HYG database for star data.
+
+## [1.6.9.2] - 2026-11-27
+### Fixed
+- Privacy: what the iPhone and iPad store build does with webcasts (a direct video stream plays in the app; other webcasts open in your browser on a tap; Live ambient with a hub loads the hub's stream in the app), the Open stream now button, the web app's weather alerts through the National Weather Service (rounded to about 1 km, through its own site), and how the wall and TV app rounds the location (only for weather alerts).
+
+
+## [1.6.9.1] - 2026-11-27
+### Fixed
+- Privacy, Apple apps: location precision (about 110 m for the forecast and alerts, about 11 m for the rain-soon forecast with Home Assistant; the Open in AccuWeather link uses the exact location), the YouTube player on live launches and Live ambient (what YouTube sees, and cookies that stay in the app), other webcast pages inside the app, NASA and launch pictures with or without a hub, and how often weather is checked.
+
+
+## [1.6.9] - 2026-11-27
+### Changed
+- Home Assistant integration is coming soon everywhere, including the smart-light dawn ramp; each platform opens after it passes its checks (no "launch together" promise).
+- Install page: the browser demo is live and the apps are coming soon.
+- Press tagline and share artwork: "An open-source alarm clock with a launch countdown." New share images and link preview under new filenames; the old ones are retired.
+
+### Fixed
+- Privacy: account claims scoped to the browser demo; an accurate summary of what stays on your devices and what goes to services you choose; the web app's connections match its security policy (incl. pad forecasts and the NASA key); typed-city geocoding (Open-Meteo, Apple) disclosed; Cloudflare hosting, request logs and network-error reports disclosed; the demo's own browser storage disclosed.
+- A release check now fails on any unresolved draft marker in published text.
+
+
+## [1.6.8.1] - 2026-11-17
+### Fixed
+- Removed the remaining roadmap link between Home Assistant installation and 8 Dec: standalone app and demo first; optional Home Assistant integration coming soon, with no date.
+- Qualified the remaining general screen-countdown and Reduce Motion coverage wording on Features.
+
+
+## [1.6.8] - 2026-11-17
+
+### Fixed
+- Clarified planned standalone access, optional Home Assistant integration (coming soon), draft examples and the planned API.
+- Disclosed Cloudflare media requests and logs; softened screen coverage claims and confirmed iPhone and iPad wording.
+- Cropped the real iPhone image above its alarm schedule under new filenames; retired the originals and old headline artwork.
+
+
+## [1.6.7] - 2026-11-16
+### Fixed
+- **iPad launches with iPhone.** Web/Android, iPhone and iPad are first, aiming for 8 Dec. iPhone and iPad share one universal app. Apple TV, Mac and Watch follow after launch.
+- **Video audit.** No public videos needed removal. The five older site clips remain in use on Home, Features, the launch kit and relevant docs. Fourteen internal video outputs used by the private review app are not deployed on this site; the freshness advisory now distinguishes them.
+
 ## [1.6.6] - 2026-11-16
 ### Changed
 - **Core and packages.** Clarified the small core, first-party package plans for Builder desk and Continue training, and AI brief, Flight Plan and Smart Comfort as built-in Labs features, off by default.

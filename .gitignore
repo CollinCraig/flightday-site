@@ -5,3 +5,4 @@ target/
 .local/
 private/
 verify/
+public/

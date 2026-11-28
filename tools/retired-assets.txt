@@ -30,14 +30,21 @@
 /assets/concepts/C6-dark.webp
 /assets/concepts/C6-light.png
 /assets/concepts/C6-light.webp
+/assets/share/flightday-share-alarm-1080.png
+/assets/share/flightday-share-alarm-1200x675.png
 /assets/share/flightday-share-launch-1080.png
 /assets/share/flightday-share-launch-1200x675.png
+/assets/share/flightday-share-launch-v2-1080.png
+/assets/share/flightday-share-launch-v2-1200x675.png
 /assets/shots/ipad-space-1440.v2.webp
 /assets/shots/ipad-space-1440.webp
 /assets/shots/ipad-space-720.v2.webp
 /assets/shots/ipad-space-720.webp
 /assets/shots/ipad-space-full.png
 /assets/shots/ipad-space-full.v2.png
+/assets/shots/iphone-home-360.webp
+/assets/shots/iphone-home-600.webp
+/assets/shots/iphone-home-full.png
 /assets/shots/mac-home-1440.webp
 /assets/shots/mac-home-720.webp
 /assets/shots/mac-home-full.png
@@ -243,3 +250,4 @@
 /demo/v/d1437f942b271f534af6/tools/verify-wallpaper-gated.sh
 /demo/v/d1437f942b271f534af6/vendor/globe.gl.min.js
 /demo/vendor/globe.gl.min.js
+/og.png
